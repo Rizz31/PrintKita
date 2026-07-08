@@ -1,0 +1,14 @@
+# IDE / Agent Configs
+.gemini/
+.vscode/
+.idea/
+.antigravityignore
+
+# Database / Admin helper scripts (contains passwords/sensitive tests)
+update_admin.php
+test_db.php
+scratch/
+
+# Uploaded images
+assets/uploads/*
+!assets/uploads/.gitkeep
