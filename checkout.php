@@ -61,8 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
 
             // Ambil ID pesanan yang baru dibuat
-            // Di PostgreSQL, lastInsertId() bisa dipakai dengan nama sequence, atau kita query langsung
-            $pesananId = (int) $db->query("SELECT lastval()")->fetchColumn();
+            $pesananId = (int) $db->lastInsertId('pesanan_id_seq');
 
             // 3. Insert setiap item ke tabel detail_pesanan
             $stmtDetail = $db->prepare("

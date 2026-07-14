@@ -113,9 +113,8 @@ $(document).on('click', '.pk-btn-cart-add', function () {
     const originalHtml = $btn.html();
     $btn.addClass('loading').html('<i class="bi bi-arrow-repeat spin"></i>');
 
-    const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'ajax/cart.php';
     $.ajax({
-        url: ajaxUrl,
+        url: window.BASE_URL + 'ajax/cart.php',
         method: 'POST',
         data: { action: 'add', produk_id: produkId },
         dataType: 'json',
@@ -173,9 +172,8 @@ $(document).on('change', '.pk-qty-input', function () {
  * Kirim request ke server, lalu update subtotal & total di DOM
  */
 function updateCartQty(produkId, qty, $row) {
-    const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'ajax/cart.php';
     $.ajax({
-        url: ajaxUrl,
+        url: window.BASE_URL + 'ajax/cart.php',
         method: 'POST',
         data: { action: 'update', produk_id: produkId, qty: qty },
         dataType: 'json',
@@ -203,9 +201,8 @@ $(document).on('click', '.pk-btn-hapus-cart', function () {
 
     if (!confirm(`Hapus "${nama}" dari keranjang?`)) return;
 
-    const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'ajax/cart.php';
     $.ajax({
-        url: ajaxUrl,
+        url: window.BASE_URL + 'ajax/cart.php',
         method: 'POST',
         data: { action: 'remove', produk_id: id },
         dataType: 'json',
@@ -375,9 +372,8 @@ $(document).ready(function () {
         const nama = $(this).data('nama');
         if (!confirm(`Hapus produk "${nama}"? Tindakan ini tidak dapat dibatalkan.`)) return;
 
-        const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'admin/ajax/produk.php';
         $.ajax({
-            url: ajaxUrl,
+            url: window.BASE_URL + 'admin/ajax/produk.php',
             method: 'POST',
             data: { action: 'delete', id: id },
             dataType: 'json',
@@ -393,21 +389,21 @@ $(document).ready(function () {
         });
     });
 
+    /* ============================================================
+       11. ADMIN — Update Status Pesanan via AJAX (dropdown)
+       ============================================================ */
     $(document).on('change', '.pk-status-select', function () {
-        const $select = $(this);
-        const id      = $select.data('id');
-        const status  = $select.val();
+        const id     = $(this).data('id');
+        const status = $(this).val();
 
-        const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'admin/ajax/pesanan.php';
         $.ajax({
-            url: ajaxUrl,
+            url: window.BASE_URL + 'admin/ajax/pesanan.php',
             method: 'POST',
             data: { action: 'update_status', id: id, status: status },
             dataType: 'json',
             success: function (res) {
                 if (res.success) {
                     showToast('Status pesanan diperbarui.', 'success');
-                    $select.closest('tr').attr('data-status', status);
                 } else {
                     showToast(res.message || 'Gagal update status.', 'danger');
                 }
@@ -424,9 +420,8 @@ $(document).ready(function () {
         const kode = $(this).data('kode');
         if (!confirm(`Hapus pesanan "${kode}"? Semua detail item akan ikut terhapus.`)) return;
 
-        const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'admin/ajax/pesanan.php';
         $.ajax({
-            url: ajaxUrl,
+            url: window.BASE_URL + 'admin/ajax/pesanan.php',
             method: 'POST',
             data: { action: 'delete', id: id },
             dataType: 'json',
@@ -453,9 +448,8 @@ $(document).ready(function () {
 
         $btn.html('<i class="bi bi-arrow-repeat spin"></i> Menyimpan...').prop('disabled', true);
 
-        const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'admin/ajax/produk.php';
         $.ajax({
-            url: ajaxUrl,
+            url: window.BASE_URL + 'admin/ajax/produk.php',
             method: 'POST',
             data: new FormData($form[0]),
             processData: false,
@@ -496,7 +490,7 @@ $(document).ready(function () {
         $form.find('#produkStok').prop('checked', data.stok == 1);
         $('#modalProdukLabel').text('Edit Produk');
         if (data.gambar) {
-            $('#gambarPreview').attr('src', (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + data.gambar).closest('.mb-3').show();
+            $('#gambarPreview').attr('src', window.BASE_URL + data.gambar).closest('.mb-3').show();
         }
         bootstrap.Modal.getOrCreateInstance(document.getElementById('modalProduk')).show();
     });
@@ -529,9 +523,8 @@ $(document).ready(function () {
             return;
         }
 
-        const ajaxUrl = (typeof BASE_URL !== 'undefined' ? BASE_URL : '/') + 'ajax/lacak.php';
         $.ajax({
-            url: ajaxUrl,
+            url: window.BASE_URL + 'ajax/lacak.php',
             method: 'POST',
             data: { kode_pesanan: kode },
             dataType: 'json',

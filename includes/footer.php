@@ -1,98 +1,107 @@
-<?php
-/**
- * footer.php - Footer halaman publik SinarFC
- */
-require_once __DIR__ . '/../config.php';
-?>
-
-    <!-- Toast Container untuk Sistem Notifikasi Toast -->
-    <div id="toastContainer"></div>
-
-    <!-- ========== FOOTER ========== -->
-    <footer style="background-color: var(--pk-dark); color: rgba(255,255,255,0.7); padding: 60px 0 20px; border-top: 5px solid var(--pk-red)">
-        <div class="container">
-            <div class="row g-4">
-                <!-- Info Bisnis -->
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="pk-font-outfit fw-800 text-white mb-3" style="letter-spacing: 0.5px;">
-                        <i class="bi bi-printer-fill me-2" style="color:var(--pk-red)"></i><?= SITE_NAME ?>
-                    </h5>
-                    <p style="font-size: 0.88rem; line-height: 1.6; margin-bottom: 20px;">
-                        <?= SITE_TAGLINE ?>. Kami menyediakan jasa cetak digital berkualitas premium dengan proses yang cepat dan harga bersahabat untuk menunjang bisnis UMKM Anda.
-                    </p>
-                    <div style="display: flex; gap: 10px;">
-                        <a href="https://wa.me/<?= WHATSAPP_NUMBER ?>?text=<?= urlencode(WHATSAPP_TEXT) ?>" target="_blank" style="width: 36px; height: 36px; border-radius: 50%; background-color: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: #fff; transition: var(--pk-transition)" onmouseover="this.style.backgroundColor='var(--pk-red)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.08)'">
-                            <i class="bi bi-whatsapp"></i>
-                        </a>
-                        <a href="mailto:<?= SITE_EMAIL ?>" style="width: 36px; height: 36px; border-radius: 50%; background-color: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: #fff; transition: var(--pk-transition)" onmouseover="this.style.backgroundColor='var(--pk-red)'" onmouseout="this.style.backgroundColor='rgba(255,255,255,0.08)'">
-                            <i class="bi bi-envelope"></i>
-                        </a>
+<!-- ========== FOOTER ========== -->
+<footer class="pk-footer">
+    <div class="container">
+        <div class="row g-4">
+            <!-- Brand -->
+            <div class="col-lg-4 col-md-6">
+                <div class="pk-footer-brand">
+                    <div class="pk-logo-icon" style="width:40px;height:40px;font-size:1.1rem">
+                        <i class="bi bi-printer-fill"></i>
                     </div>
+                    <span class="pk-logo-text" style="font-size:1.2rem">
+                        Print<span class="pk-logo-accent">Kita</span>
+                    </span>
                 </div>
-
-                <!-- Link Cepat -->
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="pk-font-outfit fw-700 text-white mb-3" style="font-size: 1.05rem;">Layanan</h5>
-                    <ul class="list-unstyled" style="font-size: 0.88rem; display: flex; flex-direction: column; gap: 8px;">
-                        <li><a href="<?= BASE_URL ?>katalog.php" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Katalog Produk</a></li>
-                        <li><a href="<?= BASE_URL ?>keranjang.php" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Keranjang Belanja</a></li>
-                        <li><a href="<?= BASE_URL ?>lacak-pesanan.php" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Lacak Pesanan</a></li>
-                    </ul>
-                </div>
-
-                <!-- Kategori Populer -->
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="pk-font-outfit fw-700 text-white mb-3" style="font-size: 1.05rem;">Kategori</h5>
-                    <ul class="list-unstyled" style="font-size: 0.88rem; display: flex; flex-direction: column; gap: 8px;">
-                        <li><a href="<?= BASE_URL ?>katalog.php?kategori=Kartu+Nama" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Kartu Nama</a></li>
-                        <li><a href="<?= BASE_URL ?>katalog.php?kategori=Banner+%26+Spanduk" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Banner & Spanduk</a></li>
-                        <li><a href="<?= BASE_URL ?>katalog.php?kategori=Stiker" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Stiker Cetak</a></li>
-                        <li><a href="<?= BASE_URL ?>katalog.php?kategori=Undangan" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">Undangan</a></li>
-                    </ul>
-                </div>
-
-                <!-- Hubungi Kami -->
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="pk-font-outfit fw-700 text-white mb-3" style="font-size: 1.05rem;">Hubungi Kami</h5>
-                    <ul class="list-unstyled" style="font-size: 0.88rem; display: flex; flex-direction: column; gap: 12px; color: rgba(255,255,255,0.7);">
-                        <li class="d-flex align-items-start gap-2">
-                            <i class="bi bi-geo-alt-fill text-white mt-1"></i>
-                            <span><?= SITE_ADDRESS ?></span>
-                        </li>
-                        <li class="d-flex align-items-center gap-2">
-                            <i class="bi bi-whatsapp text-white"></i>
-                            <a href="https://wa.me/<?= WHATSAPP_NUMBER ?>" target="_blank" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
-                                +<?= WHATSAPP_NUMBER ?>
-                            </a>
-                        </li>
-                        <li class="d-flex align-items-center gap-2">
-                            <i class="bi bi-envelope-fill text-white"></i>
-                            <a href="mailto:<?= SITE_EMAIL ?>" style="color: rgba(255,255,255,0.7); text-decoration: none; transition: var(--pk-transition)" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.7)'">
-                                <?= SITE_EMAIL ?>
-                            </a>
-                        </li>
-                    </ul>
+                <p class="pk-footer-desc">
+                    Solusi percetakan digital terpercaya untuk UMKM Indonesia.
+                    Kualitas premium, harga bersahabat, proses cepat.
+                </p>
+                <div class="pk-footer-social">
+                    <a href="https://wa.me/<?= WHATSAPP_NUMBER ?>" target="_blank" rel="noopener" title="WhatsApp">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                    <a href="#" title="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" title="Facebook"><i class="bi bi-facebook"></i></a>
                 </div>
             </div>
 
-            <hr style="border-color: rgba(255,255,255,0.15); margin: 40px 0 20px;">
+            <!-- Navigasi -->
+            <div class="col-lg-2 col-md-6 col-6">
+                <h6 class="pk-footer-title">Navigasi</h6>
+                <ul class="pk-footer-links">
+                    <li><a href="<?= BASE_URL ?>index.php">Beranda</a></li>
+                    <li><a href="<?= BASE_URL ?>katalog.php">Katalog Produk</a></li>
+                    <li><a href="<?= BASE_URL ?>keranjang.php">Keranjang</a></li>
+                    <li><a href="<?= BASE_URL ?>lacak-pesanan.php">Lacak Pesanan</a></li>
+                </ul>
+            </div>
 
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start" style="font-size: 0.8rem;">
-                    &copy; <?= date('Y') ?> <?= SITE_NAME ?>. Hak Cipta Dilindungi.
-                </div>
-                <div class="col-md-6 text-center text-md-end mt-2 mt-md-0" style="font-size: 0.8rem;">
-                    Dibuat untuk Tugas Internet Programming
-                </div>
+            <!-- Layanan -->
+            <div class="col-lg-3 col-md-6 col-6">
+                <h6 class="pk-footer-title">Layanan Cetak</h6>
+                <ul class="pk-footer-links">
+                    <li><a href="<?= BASE_URL ?>katalog.php?kategori=Kartu+Nama">Kartu Nama</a></li>
+                    <li><a href="<?= BASE_URL ?>katalog.php?kategori=Banner+%26+Spanduk">Banner & Spanduk</a></li>
+                    <li><a href="<?= BASE_URL ?>katalog.php?kategori=Stiker">Stiker</a></li>
+                    <li><a href="<?= BASE_URL ?>katalog.php?kategori=Undangan">Undangan</a></li>
+                    <li><a href="<?= BASE_URL ?>katalog.php?kategori=Merchandise">Merchandise</a></li>
+                </ul>
+            </div>
+
+            <!-- Kontak -->
+            <div class="col-lg-3 col-md-6">
+                <h6 class="pk-footer-title">Hubungi Kami</h6>
+                <ul class="pk-footer-links pk-footer-contact">
+                    <li>
+                        <i class="bi bi-whatsapp" style="color:#25D366"></i>
+                        <a href="https://wa.me/<?= WHATSAPP_NUMBER ?>" target="_blank" rel="noopener">
+                            +62 812-3456-7890
+                        </a>
+                    </li>
+                    <li>
+                        <i class="bi bi-envelope"></i>
+                        <a href="mailto:halo@printkita.id">halo@printkita.id</a>
+                    </li>
+                    <li>
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Jl. Percetakan No. 1, Surabaya</span>
+                    </li>
+                    <li>
+                        <i class="bi bi-clock"></i>
+                        <span>Sen–Sab, 08.00–17.00 WIB</span>
+                    </li>
+                </ul>
             </div>
         </div>
-    </footer>
 
-    <!-- Bootstrap Bundle JS via CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jQuery via CDN -->
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <!-- Custom Main JS -->
-    <script src="<?= BASE_URL ?>assets/js/main.js"></script>
+        <!-- Bottom Bar -->
+        <div class="pk-footer-bottom">
+            <p>&copy; <?= date('Y') ?> <?= SITE_NAME ?> — Percetakan Digital Terpercaya.</p>
+            <p style="font-size:.75rem;color:var(--pk-gray-500)">
+                Dibuat untuk tugas Internet Programming
+            </p>
+        </div>
+    </div>
+</footer>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="<?= BASE_URL ?>assets/js/main.js"></script>
+
+<!-- Mobile Menu Toggle Script -->
+<script>
+$('#mobileToggle').on('click', function() {
+    $('#mobileMenu').toggleClass('open');
+    const $icon = $(this).find('i');
+    if ($('#mobileMenu').hasClass('open')) {
+        $icon.removeClass('bi-list').addClass('bi-x-lg');
+    } else {
+        $icon.removeClass('bi-x-lg').addClass('bi-list');
+    }
+});
+</script>
 </body>
 </html>

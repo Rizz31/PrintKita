@@ -1,17 +1,22 @@
 <?php
 /**
- * config.php - Konfigurasi Koneksi Database PDO (PostgreSQL)
- * PrintKita - Digital Printing UMKM
+ * config.php — Konfigurasi Utama PrintKita (Disamakan dengan data GitHub & ditambahkan Helper lokal)
+ * Koneksi PDO PostgreSQL, session management, helper functions
  */
 
-// --- Konfigurasi Database PostgreSQL ---
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '5432');
-define('DB_NAME', 'printkita');
-define('DB_USER', 'postgres');
-define('DB_PASS', 'postgres');       // GANTI kalau password PostgreSQL kamu beda
+// ===== SESSION =====
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-// --- Deteksi BASE_URL secara dinamis ---
+// ===== KONFIGURASI DATABASE =====
+define('DB_HOST', '127.0.0.1');      // Gunakan 127.0.0.1, bukan localhost
+define('DB_PORT', '5432');           // Port PostgreSQL default
+define('DB_NAME', 'printkita');      // Nama database
+define('DB_USER', 'postgres');       // Username PostgreSQL
+define('DB_PASS', 'postgres');       // Password PostgreSQL
+
+// --- Deteksi BASE_URL secara dinamis (Sesuai GitHub) ---
 if (!defined('BASE_URL')) {
     $docRoot = strtolower(str_replace('\\', '/', realpath($_SERVER['DOCUMENT_ROOT'] ?? '')));
     $configPath = strtolower(str_replace('\\', '/', realpath(__DIR__)));
@@ -24,7 +29,7 @@ if (!defined('BASE_URL')) {
     }
 }
 
-// --- Informasi Bisnis ---
+// ===== KONFIGURASI WEBSITE (Sesuai GitHub) =====
 define('SITE_NAME',       'PrintKita');
 define('SITE_TAGLINE',    'Cetak Cepat, Kualitas Tepat');
 define('WHATSAPP_NUMBER', '6285641564617');
@@ -32,6 +37,7 @@ define('WHATSAPP_TEXT',   'Halo PrintKita, saya ingin bertanya tentang pesanan s
 define('SITE_EMAIL',      'rizkyoctakabani@gmail.com');
 define('SITE_ADDRESS',    'Jl. Raya Percetakan No. 88, Jakarta Selatan');
 
+// ===== KONEKSI DATABASE (PDO Singleton) =====
 function getDB(): PDO {
     static $pdo = null;
 
@@ -47,51 +53,44 @@ function getDB(): PDO {
         try {
             $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
         } catch (PDOException $e) {
-            $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) &&
-                      strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) === 'xmlhttprequest';
-            if ($isAjax) {
-                header('Content-Type: application/json');
-                die(json_encode([
-                    'success' => false,
-                    'message' => 'Koneksi database gagal. Cek konfigurasi config.php dan pastikan PostgreSQL berjalan.'
-                ]));
-            } else {
-                die('<div style="font-family:sans-serif;padding:2rem;background:#fff0f0;border:2px solid red;border-radius:8px;max-width:600px;margin:2rem auto">'
-                    . '<h2 style="color:red">&#9888; Koneksi Database Gagal</h2>'
-                    . '<p>Tidak dapat terhubung ke PostgreSQL. Silakan periksa:</p>'
-                    . '<ul><li>PostgreSQL sudah berjalan (port 5432)</li>'
-                    . '<li>DB_USER dan DB_PASS di <code>config.php</code> sudah benar</li>'
-                    . '<li>Database <code>' . DB_NAME . '</code> sudah dibuat</li>'
-                    . '<li>Ekstensi <code>pdo_pgsql</code> aktif di php.ini</li></ul>'
-                    . '<p style="color:#555;font-size:0.85rem">Error: ' . htmlspecialchars($e->getMessage()) . '</p>'
-                    . '</div>');
-            }
+            die('<div style="font-family:monospace;padding:40px;color:#E4141B;">'
+              . '<h2>⚠️ Koneksi Database Gagal</h2>'
+              . '<p>' . htmlspecialchars($e->getMessage()) . '</p>'
+              . '<p style="color:#666;">Pastikan PostgreSQL berjalan dan database "printkita" sudah dibuat.</p>'
+              . '</div>');
         }
     }
-
     return $pdo;
 }
 
+// ===== HELPER FUNCTIONS =====
+
+/**
+ * Sanitasi output HTML untuk mencegah XSS
+ */
+function sanitize(?string $value): string {
+    return htmlspecialchars($value ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+/**
+ * Format angka ke mata uang Rupiah
+ * Contoh: 45000 → "Rp 45.000"
+ */
+function formatRupiah(float $amount): string {
+    return 'Rp ' . number_format($amount, 0, ',', '.');
+}
+
+/**
+ * Generate kode pesanan unik
+ * Format: PKT-YYYYMMDD-NNNNN
+ * Contoh: PKT-20260708-04821
+ */
 function generateKodePesanan(): string {
-    $db     = getDB();
-    $tanggal = date('Ymd');
-    $prefix  = "PKT-{$tanggal}-";
-
-    $stmt = $db->prepare("SELECT COUNT(*) FROM pesanan WHERE kode_pesanan LIKE :prefix");
-    $stmt->execute([':prefix' => $prefix . '%']);
-    $count = (int) $stmt->fetchColumn();
-
-    return $prefix . str_pad($count + 1, 5, '0', STR_PAD_LEFT);
+    $date = date('Ymd');
+    $rand = str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT);
+    return 'PKT-' . $date . '-' . $rand;
 }
 
-function formatRupiah(float $angka): string {
-    return 'Rp ' . number_format($angka, 0, ',', '.');
-}
-
-function sanitize(string $input): string {
-    return htmlspecialchars(strip_tags(trim($input)), ENT_QUOTES, 'UTF-8');
-}
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+// ===== GLOBAL VARIABLES =====
+// Username admin untuk ditampilkan di halaman admin
+$adminUsername = $_SESSION['admin_username'] ?? 'Admin';

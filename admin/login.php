@@ -118,7 +118,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
         <div class="text-center mt-3" style="color:var(--pk-gray-400);font-size:.78rem">
-            Default: <code>antok</code> / <code>antookedeh</code>
+            Default: <code>admin</code> / <code>admin123</code>
         </div>
     </div>
 </div>

@@ -157,7 +157,7 @@ include __DIR__ . '/includes/header.php';
                 <div class="pk-card h-100">
                     <div class="pk-card-img">
                         <?php if ($p['gambar']): ?>
-                            <img src="<?= BASE_URL . sanitize($p['gambar']) ?>" alt="<?= sanitize($p['nama_produk']) ?>" loading="lazy">
+                            <img src="<?= BASE_URL ?><?= sanitize($p['gambar']) ?>" alt="<?= sanitize($p['nama_produk']) ?>" loading="lazy">
                         <?php else: ?>
                             <div class="pk-card-img-placeholder">
                                 <i class="bi bi-image"></i>

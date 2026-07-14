@@ -1,19 +1,29 @@
-<?php
-/**
- * admin_footer.php - Footer Admin Panel SinarFC
- */
-?>
-    </main>
-</div>
+</main><!-- /.pk-admin-content -->
 
-<!-- Toast Container untuk Sistem Notifikasi Toast Admin -->
-<div id="toastContainer"></div>
-
-<!-- Bootstrap Bundle JS via CDN -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-<!-- jQuery via CDN -->
+<!-- jQuery -->
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<!-- Custom Main JS -->
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
 <script src="<?= BASE_URL ?>assets/js/main.js"></script>
+
+<!-- Admin Sidebar Toggle (Mobile) -->
+<script>
+$(document).ready(function() {
+    // Toggle sidebar di mobile
+    $('#sidebarToggle').on('click', function() {
+        $('#adminSidebar').toggleClass('open');
+    });
+
+    // Tutup sidebar saat klik di luar (mobile)
+    $(document).on('click', function(e) {
+        if ($(window).width() < 992) {
+            if (!$(e.target).closest('#adminSidebar, #sidebarToggle').length) {
+                $('#adminSidebar').removeClass('open');
+            }
+        }
+    });
+});
+</script>
 </body>
 </html>

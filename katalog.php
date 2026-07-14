@@ -82,7 +82,7 @@ include __DIR__ . '/includes/header.php';
                         <!-- Gambar Produk -->
                         <div class="pk-card-img">
                             <?php if ($p['gambar']): ?>
-                                <img src="<?= BASE_URL . sanitize($p['gambar']) ?>"
+                                <img src="<?= BASE_URL ?><?= sanitize($p['gambar']) ?>"
                                      alt="<?= sanitize($p['nama_produk']) ?>"
                                      loading="lazy">
                             <?php else: ?>
