@@ -1,9 +1,9 @@
 <?php
-/**
- * keranjang.php — Halaman Keranjang Belanja
- * Menampilkan isi keranjang (session), ubah qty (+/-) via jQuery AJAX,
- * hapus item via AJAX + konfirmasi, hitung total otomatis
- */
+// 
+//   keranjang.php — Halaman Keranjang Belanja
+//   Menampilkan isi keranjang (session), ubah qty (+/-) via jQuery AJAX,
+//   hapus item via AJAX + konfirmasi, hitung total otomatis
+//  
 require_once __DIR__ . '/config.php';
 
 $pageTitle = 'Keranjang Belanja';

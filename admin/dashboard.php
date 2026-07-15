@@ -1,8 +1,6 @@
 <?php
-/**
- * admin/dashboard.php — Dashboard Ringkasan Admin
- * Menampilkan: total produk, total pesanan per status, dalam card dengan counter animation
- */
+// Di sini tertera semua untuk total pesanan per status
+
 require_once __DIR__ . '/../config.php';
 
 $pageTitle = 'Dashboard';
@@ -46,7 +44,7 @@ $pesananTerbaru = $stmtTerbaru->fetchAll();
 include __DIR__ . '/../includes/admin_header.php';
 ?>
 
-<!-- Topbar -->
+<!-- Dashboard Admin -->
 <div class="pk-admin-topbar">
     <div>
         <h2 class="pk-admin-title">Dashboard</h2>
@@ -60,7 +58,7 @@ include __DIR__ . '/../includes/admin_header.php';
     </a>
 </div>
 
-<!-- Stat Cards -->
+<!-- Total Stat Cards -->
 <div class="row g-3 mb-4">
     <?php
     $stats = [

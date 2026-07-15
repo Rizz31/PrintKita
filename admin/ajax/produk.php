@@ -1,22 +1,19 @@
 <?php
-/**
- * admin/ajax/produk.php — AJAX Handler untuk CRUD Produk
- * Actions: save (tambah/edit) | delete
- *
- * Endpoint dipanggil dari admin/produk.php via jQuery AJAX
- */
+// Pada Posisi ini peran dari CRUD sangat berguna untuk mengelola produk dengan cara melakukan update status, hapus produk, dan get detail produk.
+// yang diambil dari admin/produk.php via jQuery AJAX
+
 require_once __DIR__ . '/../../config.php';
 
 header('Content-Type: application/json; charset=UTF-8');
 
-// Proteksi: hanya admin yang sudah login
+// Proses Proteksi: Jadi hanya admin yang sudah login yang bisa masuk ke halaman admin
 if (empty($_SESSION['admin_id'])) {
     http_response_code(403);
     echo json_encode(['success' => false, 'message' => 'Akses ditolak. Silakan login ulang.']);
     exit;
 }
 
-// Hanya POST
+// Proses Hanya POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Method not allowed.']);
@@ -28,7 +25,7 @@ $db     = getDB();
 
 switch ($action) {
 
-    // ---- SIMPAN PRODUK (Tambah atau Edit) ----
+    // Menyimpan Produk (Tambah atau Edit)
     case 'save':
         $id          = (int)   ($_POST['id']           ?? 0);
         $namaProduk  = trim(         $_POST['nama_produk']  ?? '');
@@ -38,13 +35,13 @@ switch ($action) {
         $satuan      = trim(         $_POST['satuan']       ?? '');
         $stokAktif   = isset($_POST['stok_aktif']) ? true : false;
 
-        // Validasi dasar
+        // Men-Validasi dasar
         if (empty($namaProduk) || empty($kategori) || $harga <= 0 || empty($satuan)) {
             echo json_encode(['success' => false, 'message' => 'Data produk tidak lengkap.']);
             exit;
         }
 
-        // Validasi kategori dengan nilai yang diizinkan
+        // Men-Validasi kategori dengan nilai yang diizinkan
         $allowedKat = ['Kartu Nama','Banner & Spanduk','Stiker','Undangan','Dokumen & Fotocopy','Merchandise'];
         if (!in_array($kategori, $allowedKat)) {
             echo json_encode(['success' => false, 'message' => 'Kategori tidak valid.']);
@@ -85,7 +82,7 @@ switch ($action) {
         }
 
         if ($id > 0) {
-            // ---- UPDATE produk yang sudah ada ----
+            // UPDATE produk yang sudah ada 
             if ($gambarPath) {
                 // Hapus gambar lama jika ada dan ada gambar baru
                 $stmtOld = $db->prepare("SELECT gambar FROM produk WHERE id = :id");
@@ -124,7 +121,7 @@ switch ($action) {
             echo json_encode(['success' => true, 'message' => 'Produk berhasil diperbarui.']);
 
         } else {
-            // ---- INSERT produk baru ----
+            // INSERT produk baru
             $stmt = $db->prepare("
                 INSERT INTO produk (nama_produk, kategori, deskripsi, harga, satuan, stok_aktif, gambar)
                 VALUES (:nama, :kat, :desc, :harga, :satuan, :stok, :gambar)
@@ -138,7 +135,7 @@ switch ($action) {
         }
         break;
 
-    // ---- HAPUS PRODUK ----
+    //  HAPUS PRODUK 
     case 'delete':
         $id = (int) ($_POST['id'] ?? 0);
         if ($id <= 0) {

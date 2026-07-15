@@ -1,8 +1,8 @@
 <?php
-/**
- * index.php — Halaman Beranda PrintKita
- * Menampilkan: hero, kategori, fitur unggulan, cara order, footer
- */
+// 
+//  index.php — Halaman Beranda PrintKita
+//  Menampilkan: hero, kategori, fitur unggulan, cara order, footer
+//  
 require_once __DIR__ . '/config.php';
 
 $pageTitle = 'Beranda';
@@ -194,7 +194,7 @@ include __DIR__ . '/includes/header.php';
 </section>
 <?php endif; ?>
 
-<!-- ========== KENAPA PILIH KAMI ========== -->
+<!-- ========== REASONING ========== -->
 <section class="pk-section pk-section-white">
     <div class="container">
         <div class="text-center mb-5">

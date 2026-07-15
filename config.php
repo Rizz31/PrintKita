@@ -80,11 +80,11 @@ function formatRupiah(float $amount): string {
     return 'Rp ' . number_format($amount, 0, ',', '.');
 }
 
-/**
- * Generate kode pesanan unik
- * Format: PKT-YYYYMMDD-NNNNN
- * Contoh: PKT-20260708-04821
- */
+// 
+//  Generate kode pesanan unik
+//  Format: PKT-YYYYMMDD-NNNNN
+//  Contoh: PKT-20260708-04821
+//  
 function generateKodePesanan(): string {
     $date = date('Ymd');
     $rand = str_pad(mt_rand(1, 99999), 5, '0', STR_PAD_LEFT);

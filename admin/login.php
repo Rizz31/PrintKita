@@ -1,8 +1,7 @@
 <?php
-/**
- * admin/login.php — Halaman Login Admin
- * Verifikasi username + password dengan password_verify() (bcrypt).
- */
+// Di sini untuk halaman login admin
+// Verifikasi username + password dengan password_verify() (bcrypt).
+
 require_once __DIR__ . '/../config.php';
 
 // Jika sudah login, redirect ke dashboard

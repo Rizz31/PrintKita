@@ -1,18 +1,18 @@
 <?php
-/**
- * ajax/cart.php — AJAX Endpoint untuk Keranjang Belanja
- * Actions: add | update | remove
- * Semua action mengembalikan JSON response.
- *
- * Keranjang disimpan di $_SESSION['cart'] dengan struktur:
- * $_SESSION['cart'][$produk_id] = [
- *     'nama_produk' => string,
- *     'harga'       => float,
- *     'satuan'      => string,
- *     'qty'         => int,
- *     'subtotal'    => float,
- * ]
- */
+// 
+//   ajax/cart.php — AJAX Endpoint untuk Keranjang Belanja
+//   Actions: add | update | remove
+//   Semua action mengembalikan JSON response.
+//  
+//   Keranjang disimpan di $_SESSION['cart'] dengan struktur:
+//   $_SESSION['cart'][$produk_id] = [
+//       'nama_produk' => string,
+//       'harga'       => float,
+//       'satuan'      => string,
+//       'qty'         => int,
+//       'subtotal'    => float,
+//  
+//  
 require_once __DIR__ . '/../config.php';
 
 // Header JSON — semua response adalah JSON
@@ -34,9 +34,9 @@ if (!isset($_SESSION['cart'])) {
     $_SESSION['cart'] = [];
 }
 
-/**
- * Hitung total item di keranjang (jumlah qty semua produk)
- */
+// 
+//  Hitung total item di keranjang (jumlah qty semua produk)
+//  
 function getCartCount(): int {
     $count = 0;
     foreach ($_SESSION['cart'] as $item) {
@@ -45,9 +45,9 @@ function getCartCount(): int {
     return $count;
 }
 
-/**
- * Hitung total harga semua item di keranjang
- */
+// 
+//   Hitung total harga semua item di keranjang
+//  
 function getCartTotal(): float {
     $total = 0;
     foreach ($_SESSION['cart'] as $item) {

@@ -1,8 +1,8 @@
 <?php
-/**
- * ajax/lacak.php — AJAX Endpoint untuk Lacak Pesanan
- * POST: kode_pesanan → cari di database → return data pesanan + detail item
- */
+// 
+//  ajax/lacak.php — AJAX Endpoint untuk Lacak Pesanan
+//  POST: kode_pesanan → cari di database → return data pesanan + detail item
+//  
 require_once __DIR__ . '/../config.php';
 
 header('Content-Type: application/json; charset=UTF-8');

@@ -1,10 +1,10 @@
 <?php
-/**
- * checkout.php — Halaman Checkout
- * Form nama, no WA, alamat/catatan + ringkasan pesanan.
- * Validasi form via jQuery (inline error).
- * POST → simpan ke tabel pesanan + detail_pesanan → hapus session cart → redirect sukses.
- */
+// 
+//  checkout.php — Halaman Checkout
+//  Form nama, no WA, alamat/catatan + ringkasan pesanan.
+//  Validasi form via jQuery (inline error).
+//  POST → simpan ke tabel pesanan + detail_pesanan → hapus session cart → redirect sukses.
+//  
 require_once __DIR__ . '/config.php';
 
 $pageTitle = 'Checkout';

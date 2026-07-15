@@ -1,9 +1,9 @@
 <?php
-/**
- * katalog.php — Halaman Katalog Produk
- * Fitur: grid semua produk, filter kategori + search box (jQuery live filter),
- * tambah ke keranjang via AJAX
- */
+// 
+//  katalog.php — Halaman Katalog Produk
+//  Fitur: grid semua produk, filter kategori + search box (jQuery live filter),
+//  tambah ke keranjang via AJAX
+//  
 require_once __DIR__ . '/config.php';
 
 $pageTitle = 'Katalog Produk';

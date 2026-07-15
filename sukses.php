@@ -1,8 +1,8 @@
 <?php
-/**
- * sukses.php — Halaman Sukses setelah Checkout
- * Menampilkan kode pesanan & ringkasan singkat.
- */
+// 
+//   sukses.php — Halaman Sukses setelah Checkout
+//   Menampilkan kode pesanan & ringkasan singkat.
+//  
 require_once __DIR__ . '/config.php';
 
 $pageTitle = 'Pesanan Berhasil';

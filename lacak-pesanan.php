@@ -1,9 +1,9 @@
 <?php
-/**
- * lacak-pesanan.php — Lacak Status Pesanan
- * Input kode pesanan → tampilkan status + detail item via AJAX jQuery
- * atau langsung query dari URL param (jika redirect dari sukses.php)
- */
+// 
+//   lacak-pesanan.php — Lacak Status Pesanan
+//   Input kode pesanan → tampilkan status + detail item via AJAX jQuery
+//   atau langsung query dari URL param (jika redirect dari sukses.php)
+//  
 require_once __DIR__ . '/config.php';
 
 $pageTitle = 'Lacak Pesanan';

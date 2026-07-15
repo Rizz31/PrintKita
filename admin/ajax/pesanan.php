@@ -1,10 +1,7 @@
 <?php
-/**
- * admin/ajax/pesanan.php — AJAX Handler untuk Kelola Pesanan
- * Actions: update_status | delete | get_detail
- *
- * Dipanggil dari admin/pesanan.php via jQuery AJAX
- */
+// Pada admin/ajax yang ada ini berguna untuk mengelola pesanan dengan cara melakukan update status, hapus pesanan, dan get detail pesanan.
+// yang diambil dari admin/pesanan.php via jQuery AJAX
+
 require_once __DIR__ . '/../../config.php';
 
 header('Content-Type: application/json; charset=UTF-8');
@@ -28,7 +25,7 @@ $db     = getDB();
 
 switch ($action) {
 
-    // ---- UPDATE STATUS PESANAN ----
+    // Berikut dijelaskan proses Update Status Pesanan
     case 'update_status':
         $status = trim($_POST['status'] ?? '');
         $allowedStatus = ['Menunggu Konfirmasi', 'Diproses', 'Selesai', 'Dibatalkan'];
@@ -47,21 +44,23 @@ switch ($action) {
         ]);
         break;
 
-    // ---- HAPUS PESANAN ----
+    // proses menghapus pesanan
     case 'delete':
         if ($id <= 0) {
             echo json_encode(['success' => false, 'message' => 'ID tidak valid.']);
             exit;
         }
 
-        // Karena ada ON DELETE CASCADE di detail_pesanan, cukup hapus pesanan induknya
+        // Di sini posisi ON DELETE CASCADE berperan penting karena 
+        // data yang ada di detail_pesanan akan terhapus otomatis
+        // tanpa perlu menghapus satu persatu data yang ada di detail_pesanan
         $stmt = $db->prepare("DELETE FROM pesanan WHERE id = :id");
         $stmt->execute([':id' => $id]);
 
         echo json_encode(['success' => true, 'message' => 'Pesanan berhasil dihapus.']);
         break;
 
-    // ---- AMBIL DETAIL ITEM PESANAN (untuk modal) ----
+    // Bagian ini untuk mengambil detail item pesanan
     case 'get_detail':
         if ($id <= 0) {
             echo json_encode(['success' => false, 'message' => 'ID tidak valid.']);
